@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="문의">
+  <h1>문의</h1>
+  {site.contactEmail ? (
+    <p>글에 대한 의견이나 문의는 <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>로 보내 주세요.</p>
+  ) : (
+    <p class="meta">(문의 주소가 정해지면 여기에 들어갑니다)</p>
+  )}
+  <p>이 사이트의 글은 일반적인 정보이며 개인 진료 상담을 대신하지 않습니다.</p>
+</Base>

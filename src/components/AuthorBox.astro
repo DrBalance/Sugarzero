@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+import { url } from '../lib/posts';
+---
+<aside class="author-box">
+  <strong>{site.author.name}</strong> · {site.author.role}, {site.author.career}
+  {site.identity && <div>{site.identity}</div>}
+  {site.author.books.length > 0 && (
+    <div class="meta">저서·번역서 {site.author.books.length}권</div>
+  )}
+  <div class="no-print"><a href={url('/about/')}>저자 소개</a></div>
+</aside>

@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import { getPosts, url, fmtDate } from '../../lib/posts';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const updated = d.updated ?? d.date;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: fmtDate(d.date),
+  dateModified: fmtDate(updated),
+  author: { '@type': 'Person', name: site.author.name, jobTitle: site.author.role },
+  mainEntityOfPage: pageUrl,
+  keywords: d.tags.join(', '),
+};
+---
+<Base title={d.title} description={d.description} jsonLd={jsonLd}>
+  <article data-pagefind-body>
+    <h1>{d.title}</h1>
+    <div class="meta">
+      {site.author.name} · 처음 쓴 날 {fmtDate(d.date)} · 최종 수정일 {fmtDate(updated)}
+    </div>
+    <div class="meta no-print">
+      <a href={url(`/categories/${d.category}/`)}>{d.category}</a>
+      {d.tags.map((t) => <a class="tag" href={url(`/tags/${t}/`)}>#{t}</a>)}
+      <button class="btn" type="button" onclick="window.print()">PDF로 저장</button>
+    </div>
+
+    <Content />
+
+    {d.sources.length > 0 && (
+      <section class="sources">
+        <h2>출처</h2>
+        <ol>
+          {d.sources.map((s) =>
+            typeof s === 'string' ? <li>{s}</li>
+            : s.url ? <li><a href={s.url} rel="nofollow noopener">{s.title}</a></li>
+            : <li>{s.title}</li>
+          )}
+        </ol>
+      </section>
+    )}
+
+    {d.product_link && (
+      <p class="no-print"><a href={d.product_link}>관련 책·용품 보기</a></p>
+    )}
+  </article>
+
+  <AuthorBox />
+
+  {site.threadsUrl && (
+    <p class="no-print"><a href={site.threadsUrl}>스레드에서 짧은 글 보기</a></p>
+  )}
+
+  <p class="print-only meta">원문: {pageUrl}</p>
+</Base>

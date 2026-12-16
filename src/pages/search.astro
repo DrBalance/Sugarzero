@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/posts';
+// Pagefind: 빌드할 때 글 본문으로 검색 색인을 만듭니다 (서버 없음).
+---
+<Base title="검색">
+  <h1>검색</h1>
+  <link href={url('/pagefind/pagefind-ui.css')} rel="stylesheet" />
+  <div id="search"></div>
+  <script is:inline define:vars={{ src: url('/pagefind/pagefind-ui.js') }}>
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => new PagefindUI({ element: '#search', showSubResults: true, translations: { placeholder: '검색어를 입력하세요', zero_results: '[SEARCH_TERM]에 맞는 글이 없습니다' } });
+    s.onerror = () => { document.getElementById('search').textContent = '검색은 사이트를 빌드한 뒤에 동작합니다.'; };
+    document.head.appendChild(s);
+  </script>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts, url } from '../lib/posts';
+import { site } from '../data/site';
+const posts = await getPosts();
+---
+<Base>
+  <h1>{site.title}</h1>
+  {site.identity && <p>{site.identity}</p>}
+  <p><a href={url('/guide/')}>당질제한 가이드</a>에서 주제별로 모아 볼 수 있습니다.</p>
+  <h2>최근 글</h2>
+  <PostList posts={posts.slice(0, 20)} />
+</Base>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, categoryNames, url } from '../lib/posts';
+import { categories } from '../data/categoriesOrder';
+const posts = await getPosts();
+const names = categoryNames(posts);
+const desc = Object.fromEntries(categories.map((c) => [c.name, c.description]));
+// 연재 묶음 (series): 책 목차처럼 순서대로
+const seriesMap = new Map<string, typeof posts>();
+for (const p of posts) {
+  if (!p.data.series) continue;
+  if (!seriesMap.has(p.data.series)) seriesMap.set(p.data.series, []);
+  seriesMap.get(p.data.series)!.push(p);
+}
+for (const list of seriesMap.values()) list.sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+---
+<Base title="당질제한 가이드" description="당질제한 글을 주제별로 모은 목차">
+  <h1>당질제한 가이드</h1>
+  <p>주제별로 모은 목차입니다.</p>
+  {names.length === 0 && <p class="meta">아직 글이 없습니다.</p>}
+  {names.map((name) => (
+    <section>
+      <h2><a href={url(`/categories/${name}/`)}>{name}</a></h2>
+      {desc[name] && <p class="meta">{desc[name]}</p>}
+      <ul>
+        {posts.filter((p) => p.data.category === name).map((p) => (
+          <li><a href={url(`/posts/${p.id}/`)}>{p.data.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {seriesMap.size > 0 && (
+    <section>
+      <h2>연재</h2>
+      {[...seriesMap.entries()].map(([name, list]) => (
+        <div>
+          <h3>{name}</h3>
+          <ol>{list.map((p) => <li><a href={url(`/posts/${p.id}/`)}>{p.data.title}</a></li>)}</ol>
+        </div>
+      ))}
+    </section>
+  )}
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, categoryNames, url } from '../../lib/posts';
+const posts = await getPosts();
+const names = categoryNames(posts);
+---
+<Base title="카테고리">
+  <h1>카테고리</h1>
+  {names.length === 0 && <p class="meta">아직 글이 없습니다.</p>}
+  <ul>
+    {names.map((n) => (
+      <li><a href={url(`/categories/${n}/`)}>{n}</a> ({posts.filter((p) => p.data.category === n).length})</li>
+    ))}
+  </ul>
+</Base>

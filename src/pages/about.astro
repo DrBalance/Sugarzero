@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="소개">
+  <h1>소개</h1>
+  {site.identity ? <p><strong>{site.identity}</strong></p> : <p class="meta">(정체성 한 문장이 정해지면 여기에 들어갑니다)</p>}
+  <h2>저자</h2>
+  <p>{site.author.name} · {site.author.role}, {site.author.career}</p>
+  <h2>저서·번역서</h2>
+  {site.author.books.length === 0 ? (
+    <p class="meta">(목록 준비 중)</p>
+  ) : (
+    <ul>
+      {site.author.books.map((b) => <li>{b.url ? <a href={b.url}>{b.title}</a> : b.title} ({b.kind})</li>)}
+    </ul>
+  )}
+  <h2>진료</h2>
+  <p><a href={site.clinic.url}>{site.clinic.name}</a></p>
+</Base>
