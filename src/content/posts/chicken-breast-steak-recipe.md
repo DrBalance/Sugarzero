@@ -5,6 +5,7 @@ date: "2026-12-16"
 updated: "2026-12-16"
 category: "레시피"
 tags: ["닭가슴살","스테이크","요리","단백질","저지방"]
+image: "./images/chicken-breast-steak-recipe/mxpqpkas.webp"
 draft: false
 ---
 
