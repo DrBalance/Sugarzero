@@ -17,12 +17,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      # 도메인 연결 전 github.io로 미리 볼 때만 저장소 변수(Settings → Variables)로 바꿉니다
-      SITE_URL: ${{ vars.SITE_URL || 'https://sugarzero.co.kr' }}
-      BASE_PATH: ${{ vars.BASE_PATH || '/' }}
     steps:
       - uses: actions/checkout@v4
+      # 주소를 GitHub Pages 설정에서 읽어 온다.
+      # 도메인 연결 전: https://drbalance.github.io/Sugarzero/ , 연결 뒤: https://sugarzero.co.kr/
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Set site address
+        run: |
+          echo "SITE_URL=${{ steps.pages.outputs.origin }}" >> "$GITHUB_ENV"
+          echo "BASE_PATH=${{ steps.pages.outputs.base_path }}/" >> "$GITHUB_ENV"
       - uses: withastro/action@v4
         with:
           node-version: 22

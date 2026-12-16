@@ -2,8 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// 도메인 연결 전 github.io 주소로 미리 볼 때는
-// 저장소 변수 BASE_PATH=/sugarzero/ , SITE_URL=https://drbalance.github.io 로 둔다.
+// 배포할 때는 GitHub Actions가 Pages 설정에서 주소를 읽어 넣는다 (.github/workflows/deploy.yml).
 const site = process.env.SITE_URL || 'https://sugarzero.co.kr';
 const base = process.env.BASE_PATH || '/';
 
