@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
 import { getPosts, url, fmtDate } from '../../lib/posts';
@@ -15,6 +16,7 @@ const { Content } = await render(post);
 const d = post.data;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const updated = d.updated ?? d.date;
+const cover = d.image ? await getImage({ src: d.image, width: 1200, format: 'jpeg' }) : null;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -26,9 +28,10 @@ const jsonLd = {
   author: { '@type': 'Person', name: site.author.name, jobTitle: site.author.role },
   mainEntityOfPage: pageUrl,
   keywords: d.tags.join(', '),
+  ...(cover ? { image: new URL(cover.src, Astro.site).toString() } : {}),
 };
 ---
-<Base title={d.title} description={d.description} jsonLd={jsonLd}>
+<Base title={d.title} description={d.description} jsonLd={jsonLd} image={cover?.src}>
   <article data-pagefind-body>
     <h1>{d.title}</h1>
     <div class="meta">
@@ -39,6 +42,8 @@ const jsonLd = {
       {d.tags.map((t) => <a class="tag" href={url(`/tags/${t}/`)}>#{t}</a>)}
       <button class="btn" type="button" onclick="window.print()">PDF로 저장</button>
     </div>
+
+    {d.image && <Image src={d.image} alt={d.title} widths={[720, 1440]} sizes="(max-width: 760px) 100vw, 720px" class="cover" />}
 
     <Content />
 

@@ -11,7 +11,7 @@ const source = z.union([
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string().optional(),
     date: z.coerce.date(),
@@ -23,7 +23,8 @@ const posts = defineCollection({
     series: z.string().optional(),
     order: z.number().optional(),
     product_link: z.string().optional(),
-    image: z.string().optional(),
+    // 대표 이미지: 글 옆 images/<주소>/ 폴더의 webp (VoiceBlog가 올림)
+    image: image().optional(),
     draft: z.boolean().default(false), // true 이면 사이트에 나오지 않습니다
   }),
 });

@@ -7,8 +7,9 @@ interface Props {
   title?: string;
   description?: string;
   jsonLd?: object;
+  image?: string;
 }
-const { title, description = site.description, jsonLd } = Astro.props;
+const { title, description = site.description, jsonLd, image } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -26,6 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={jsonLd ? 'article' : 'website'} />
     <meta property="og:site_name" content={site.name} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {site.adsense.enabled && site.adsense.client && (
       <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense.client}`} crossorigin="anonymous"></script>

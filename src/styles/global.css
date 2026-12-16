@@ -19,6 +19,8 @@ footer.site a { color: var(--muted); margin-right: 12px; }
 .sources { font-size: 0.9rem; }
 .btn { padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; font-size: 0.9rem; }
 .print-only { display: none; }
+img { max-width: 100%; height: auto; }
+.cover { display: block; margin: 16px 0 24px; border-radius: 6px; }
 
 /* PDF로 저장(인쇄)할 때: 메뉴·광고·버튼을 숨기고 원문 주소를 보여 준다 */
 @media print {
